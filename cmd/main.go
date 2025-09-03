@@ -2,7 +2,7 @@ package main
 
 import (
 	"ManagerContacts/app"
-	"ManagerContacts/controllers"
+	make "ManagerContacts/controllers"
 	"fmt"
 	"github.com/gorilla/mux"
 	"net/http"
@@ -14,11 +14,11 @@ func main() {
 	router := mux.NewRouter()
 	router.Use(app.JwtAuthentication)
 	router.HandleFunc("/api/user/new",
-		controllers.CreateAccount).Methods("POST")
+		make.CreateAccount).Methods("POST")
 	router.HandleFunc("/api/me/contacts",
-		controllers.GetContactsFor).Methods("GET")
+		make.GetContactsFor).Methods("GET")
 	router.HandleFunc("/api/user/login",
-		controllers.Authenticate).Methods("POST")
+		make.Authenticate).Methods("POST")
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
@@ -29,5 +29,5 @@ func main() {
 	if err != nil {
 		fmt.Println(err)
 	}
-
+	fmt.Println(make.Sum(5, 1))
 }
