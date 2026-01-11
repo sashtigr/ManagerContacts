@@ -4,9 +4,10 @@ import (
 	"ManagerContacts/app"
 	make "ManagerContacts/controllers"
 	"fmt"
-	"github.com/gorilla/mux"
 	"net/http"
 	"os"
+
+	"github.com/gorilla/mux"
 )
 
 func main() {
@@ -24,7 +25,7 @@ func main() {
 		port = "8080"
 	}
 	fmt.Println(port)
-
+	fmt.Println("first test commit for new Mac")
 	err := http.ListenAndServe(":"+port, router)
 	if err != nil {
 		fmt.Println(err)
